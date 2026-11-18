@@ -1,0 +1,14 @@
+# Instala primero torch y torchvision con la variante de CUDA de tu equipo:
+#   https://pytorch.org/get-started/locally/
+torch>=2.1
+torchvision>=0.16
+numpy
+pandas
+scipy
+matplotlib
+opencv-python
+pillow
+pycocotools
+roboflow
+ipython
+jupyter

@@ -1,0 +1,112 @@
+# Segmentación de instancias de tiburones con destilación multi-profesor
+
+Código de la tesis: modelos **Mask R-CNN** livianos (estudiantes) que aprenden de modelos más grandes (profesores) mediante destilación de conocimiento, para segmentar tiburones en video submarino.
+
+El repositorio contiene el experimento completo, desde la extracción de frames hasta la ablación, con un protocolo pensado para **evitar la fuga de datos**: la validación cruzada se hace por video completo y el video de prueba se evalúa una sola vez.
+
+## Qué se hizo, en breve
+
+- **Datos.** 7 videos para entrenar y validar (309 imágenes, 4441 instancias) y **un video aparte para la prueba** (49 imágenes, 563 instancias), anotados en Roboflow.
+- **Validación cruzada por video.** 7 grupos, un video por grupo: el modelo que se evalúa en un video nunca vio imágenes de ese video.
+- **Profesores.** 6 Mask R-CNN preentrenados (ResNet-50 v1 y v2, ResNet-101, ResNeXt-101, ConvNeXt-T, Swin-T), afinados **uno por grupo**, de modo que el profesor tampoco ve el video de validación.
+- **Estudiantes.** 4 redes entrenadas desde cero: MobileNetV3, ResNet-18 y dos arquitecturas propias, **TiraNet-M** y **ParcialNet-T**. Cada una se entrena con cada profesor y sin profesor (control): 28 combinaciones × 7 grupos = 196 corridas.
+- **Selección.** Solo con validación, mediante comparaciones pareadas por video (Friedman, Holm, diferencias con intervalo de confianza). Pasan al test dos modelos: el **final** (mejor media) y el **liviano** (menos parámetros entre los que no se distinguen del mejor).
+- **Prueba.** Los modelos elegidos se reentrenan con los 7 videos y se evalúan una vez, con intervalos por *bootstrap* de bloques.
+- **Ablación.** A los dos modelos se les quita un componente cada vez (normalización, conexiones residuales, capas, módulos propios, destilación).
+
+## Resultados principales
+
+Validación cruzada del modelo final (`ResNet-18 ← ResNet-50 v2`): mask AP50 = **0.780 ± 0.106** (media ± DE entre 7 videos).
+
+Video de prueba (49 imágenes, evaluación única):
+
+| Modelo | Rol | mask AP50 [IC 95 %] | mask AP | F1 | Parámetros |
+|---|---|---|---|---|---|
+| ResNet-50 v2 | profesor | 0.738 [0.657, 0.816] | 0.417 | 0.759 | 45.9 M |
+| **ResNet-18 ← ResNet-50 v2** | **modelo final** | **0.546 [0.426, 0.688]** | 0.269 | 0.580 | 30.9 M |
+| ResNet-18 sin profesor | control | 0.497 [0.402, 0.628] | 0.236 | 0.542 | 30.9 M |
+| ParcialNet-T ← ResNet-50 v1 | modelo liviano | 0.444 [0.349, 0.594] | 0.186 | 0.503 | 20.8 M |
+
+Diferencias pareadas en test (mask AP50):
+
+| Comparación | Diferencia | IC 95 % | Lectura |
+|---|---|---|---|
+| final − control (efecto de la destilación) | +0.049 | [−0.003, +0.106] | no concluyente |
+| final − profesor | −0.192 | [−0.262, −0.097] | el profesor es mejor |
+| final − liviano | +0.102 | [+0.040, +0.162] | el final es mejor |
+
+Las tablas completas y las figuras están en [`results/`](results/). El protocolo y sus limitaciones, en [`docs/PROTOCOLO.md`](docs/PROTOCOLO.md).
+
+## Estructura
+
+```
+├── notebooks/                    un notebook por paso, en orden
+│   ├── 01_extraccion_frames.ipynb        videos → frames (para subir a Roboflow)
+│   ├── 02_datos_y_particiones.ipynb      descarga, dataset maestro, grupos por video, controles de fuga
+│   ├── 03_entrenamiento.ipynb            profesores por grupo + 196 corridas de estudiantes
+│   ├── 04_seleccion.ipynb                estadística y elección del modelo (solo validación)
+│   ├── 05_modelo_final_y_test.ipynb      reentrenamiento, threshold, evaluación única en test
+│   └── 06_ablacion_componentes.ipynb     ablación de los dos modelos que pasaron al test
+├── scripts/                      los pasos 02 a 06 en .py, para un servidor, y utilidades
+├── src/shark_kd/                 código compartido por todos los pasos
+├── configs/                      ajustes locales (rutas, lote, workers)
+├── results/                      tablas y figuras finales
+└── docs/                         protocolo y limitaciones
+```
+
+`src/shark_kd/` no es un paquete convencional: sus archivos se ejecutan, en orden, dentro del notebook o script que los pide (`shark_kd.preparar(globals(), "etapa")`). Así los cinco pasos comparten exactamente el mismo código que produjo los resultados.
+
+## Cómo reproducirlo
+
+**Requisitos:** Python 3.10 o superior y una GPU con CUDA.
+
+```bash
+git clone <url-del-repositorio> && cd tesis-tiburones-kd
+pip install -r requirements.txt
+export ROBOFLOW_API_KEY="tu_clave"        # nunca se guarda en el repositorio
+export CUDA_VISIBLE_DEVICES=0             # GPU a usar
+```
+
+| Paso | Comando | Qué produce | Costo |
+|---|---|---|---|
+| 01 | `notebooks/01_extraccion_frames.ipynb` | `output_frames/` | minutos |
+| 02 | `python scripts/02_datos_y_particiones.py` | `rf_pool/`, `rf_test/`, `dataset_master/`, tabla de grupos | minutos |
+| 03 | `python -u scripts/03_entrenamiento.py > 03.log 2>&1` | `outputs/runs/` (42 profesores, 196 corridas) | el más largo |
+| 04 | `python scripts/04_seleccion.py` | tablas de selección | segundos, sin GPU |
+| 05 | `python -u scripts/05_modelo_final_y_test.py > 05.log 2>&1` | modelos finales, `metricas_test.csv`, figuras | algunos entrenamientos |
+| 06 | `python -u scripts/06_ablacion_componentes.py > 06.log 2>&1` | `outputs/ablacion_componentes/` | 56 corridas |
+
+Todos los entrenamientos son **reanudables**: si un paso se corta, se vuelve a lanzar el mismo comando y continúa donde quedó.
+
+Los datos y resultados se leen y escriben en la carpeta del repositorio. Para usar otra carpeta (por ejemplo `/content` en un contenedor):
+
+```bash
+export SHARK_KD_WORKDIR=/content
+```
+
+Para cambiar el tamaño de lote, los *workers* u otras opciones sin tocar el código, copia `configs/local_ejemplo.py` a `configs/local.py`.
+
+### Comprobar resultados ya calculados
+
+Si ya tienes una carpeta `outputs/` con las corridas, este comando verifica que el código del repositorio reproduce la selección y los valores de test guardados, sin entrenar nada:
+
+```bash
+python scripts/comprobar_outputs.py --test
+```
+
+## Datos y pesos
+
+- **Imágenes y anotaciones:** no están en el repositorio. Se descargan de Roboflow en el paso 02 (proyectos `tiburones-lzy5l` y `test-tiburones`, versión 1 de cada uno, espacio de trabajo `brandons-workspace-jo5df`).
+- **Pesos de los modelos:** tampoco están en git por su tamaño.
+
+## Cronología del análisis
+
+Para leer los resultados con el contexto correcto:
+
+1. La validación cruzada y la selección del **modelo final** se hicieron antes de mirar el test.
+2. El **modelo liviano** se añadió después de la primera evaluación en test. Se elige únicamente con validación y no reemplaza al modelo final.
+3. La **ablación** es posterior a todo lo anterior, usa solo validación y no cambia ninguna decisión.
+
+## Limitaciones
+
+Siete videos de validación y un solo video de prueba, una sola semilla, y un conjunto de datos pequeño. Los intervalos de confianza son anchos y varias diferencias no son concluyentes; se reportan con su tamaño e intervalo en lugar de como "significativas" o "no significativas". El detalle está en [`docs/PROTOCOLO.md`](docs/PROTOCOLO.md).
