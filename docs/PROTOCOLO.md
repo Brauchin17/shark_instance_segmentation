@@ -14,7 +14,7 @@ Tamaño de los grupos (imágenes): Hammerheads-on-reef 100 · JRG_1750 83 · 000
 ## 2. Entrenamiento
 
 - **Profesores:** Mask R-CNN preentrenados, afinados en dos fases (cabezas, luego red completa). Enseñan con los pesos de su última época.
-- **Estudiantes:** desde cero, con GroupNorm, 100 épocas, una sola semilla.
+- **Estudiantes:** desde cero, con GroupNorm, 100 épocas.
 - **Destilación:** características de la FPN (PKD) más salidas (máscaras suaves y probabilidades de clase), con las pérdidas equilibradas por media móvil.
 - **Control:** cada estudiante se entrena también sin profesor, con la misma receta.
 
