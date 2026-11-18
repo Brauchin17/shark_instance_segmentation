@@ -123,7 +123,8 @@ python scripts/comprobar_outputs.py --test
 ## Datos y pesos
 
 - **Imágenes y anotaciones:** no están en el repositorio. Se descargan de Roboflow en el paso 02 (proyectos `tiburones-lzy5l` y `test-tiburones`, versión 1 de cada uno, espacio de trabajo `brandons-workspace-jo5df`).
-- **Pesos de los modelos:** tampoco están en git por su tamaño.
+- **Pesos de los modelos:** en la página de [Releases](https://github.com/Brauchin17/shark_instance_segmentation/releases):
+  `r18__r50v2__ep92.pth` (modelo final), `pi_t__r50v1__ep100.pth` (modelo liviano) y `r18__sin_kd__ep90.pth` (control sin destilación).
 
 ## Cronología del análisis
 
@@ -133,6 +134,29 @@ Para leer los resultados con el contexto correcto:
 2. El **modelo liviano** se añadió después de la primera evaluación en test. Se elige únicamente con validación y no reemplaza al modelo final.
 3. La **ablación** es posterior a todo lo anterior, usa solo validación y no cambia ninguna decisión.
 
+## Autoría
+
+Tesis de grado en Matemáticas aplicadas y computación , Universidad San Francisco de Quito, 2026.
+
+- **Autor:** Brandon Mosquera
+- **Tutor:** Noel Pérez Pérez
+
+## Sobre los datos
+
+El conjunto de datos fue construido para esta tesis.
+
+- **Videos:** [quién los grabó, dónde y con qué cámara].
+- **Frames:** se extrajeron con `notebooks/01_extraccion_frames.ipynb`, uno cada 1 segundo en los
+  videos de entrenamiento y uno cada 0.5 segundos en el video de prueba, que se muestreó más seguido
+  para simular un video continuo.
+- **Anotaciones:** todas las máscaras fueron anotadas manualmente por el autor en Roboflow con ayuda del modelo SAM disponible dentro de Roboflow.
+
+## Licencia y cita
+
+El código se distribuye bajo la licencia MIT (ver `LICENSE`). Los datos y anotaciones, bajo CC BY 4.0.
+
+> Mosquera, B. (2026). *Lightweight Shark Instance Segmentation in Underwater Video through an Exhaustive Teacher–Student Knowledge Distillation Comparison*. Universidad San Francisco de Quito.
+
 ## Limitaciones
 
-Siete videos de validación y un solo video de prueba, una sola semilla, y un conjunto de datos pequeño. Los intervalos de confianza son anchos y varias diferencias no son concluyentes; se reportan con su tamaño e intervalo en lugar de como "significativas" o "no significativas". El detalle está en [`docs/PROTOCOLO.md`](docs/PROTOCOLO.md).
+Siete videos de validación y un solo video de prueba y un conjunto de datos pequeño. Los intervalos de confianza son anchos y varias diferencias no son concluyentes; se reportan con su tamaño e intervalo en lugar de como "significativas" o "no significativas". El detalle está en [`docs/PROTOCOLO.md`](docs/PROTOCOLO.md).
