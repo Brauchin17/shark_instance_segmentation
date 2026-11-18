@@ -1,0 +1,27 @@
+{
+  "modelos": [
+    "r18←r50v2",
+    "pi_t←r50v1"
+  ],
+  "roles": {
+    "r18←r50v2": "modelo final",
+    "pi_t←r50v1": "modelo liviano"
+  },
+  "metrica": "mask_AP50",
+  "n_videos": 7,
+  "variantes": {
+    "r18": {
+      "sin_norm": "sin normalización (GroupNorm) en el cuerpo",
+      "sin_residual": "sin conexiones residuales",
+      "menos_capas": "menos capas: bloques [2,2,2,2] → [1,1,1,1]"
+    },
+    "pi_t": {
+      "sin_norm": "sin normalización (GroupNorm) en el cuerpo",
+      "sin_residual": "sin conexiones residuales",
+      "menos_capas": "menos capas: bloques [1,2,4,2] → [1,1,2,1]",
+      "sin_contexto": "sin contexto alargado (StripContext)",
+      "sin_spd": "reducción con conv 3×3/2 en vez de space-to-depth"
+    }
+  },
+  "generado": "2026-11-18 11:10:21"
+}

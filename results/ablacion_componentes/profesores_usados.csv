@@ -1,0 +1,15 @@
+Profesor,Grupo,Video de validación (NO visto por el profesor),Imágenes con que se afinó,Pesos
+r50v2,0,Hammerheads-on-reef,209,outputs/runs/teachers/r50v2/0/final.pth
+r50v2,1,JRG_1750,226,outputs/runs/teachers/r50v2/1/final.pth
+r50v2,2,0001EE,272,outputs/runs/teachers/r50v2/2/final.pth
+r50v2,3,P8170529,280,outputs/runs/teachers/r50v2/3/final.pth
+r50v2,4,P8170530,284,outputs/runs/teachers/r50v2/4/final.pth
+r50v2,5,P8170434,291,outputs/runs/teachers/r50v2/5/final.pth
+r50v2,6,P8170493,292,outputs/runs/teachers/r50v2/6/final.pth
+r50v1,0,Hammerheads-on-reef,209,outputs/runs/teachers/r50v1/0/final.pth
+r50v1,1,JRG_1750,226,outputs/runs/teachers/r50v1/1/final.pth
+r50v1,2,0001EE,272,outputs/runs/teachers/r50v1/2/final.pth
+r50v1,3,P8170529,280,outputs/runs/teachers/r50v1/3/final.pth
+r50v1,4,P8170530,284,outputs/runs/teachers/r50v1/4/final.pth
+r50v1,5,P8170434,291,outputs/runs/teachers/r50v1/5/final.pth
+r50v1,6,P8170493,292,outputs/runs/teachers/r50v1/6/final.pth

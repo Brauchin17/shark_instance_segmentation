@@ -1,0 +1,13 @@
+Modelo,Rol,Variante,Qué se quita,Cuerpo (M),Cuerpo (%),Capas de normalización,Modelo completo (M),Entrena
+r18←r50v2,modelo final,completa,—,11.18,100.0,20,30.91,no (ya entrenado)
+r18←r50v2,modelo final,sin_norm,sin normalización (GroupNorm) en el cuerpo,11.17,99.9,0,30.9,sí (7 grupos)
+r18←r50v2,modelo final,sin_residual,sin conexiones residuales,11.0,98.4,17,30.73,sí (7 grupos)
+r18←r50v2,modelo final,menos_capas,"menos capas: bloques [2,2,2,2] → [1,1,1,1]",4.91,43.9,12,24.64,sí (7 grupos)
+r18←r50v2,modelo final,sin_profesor,la destilación (control),11.18,100.0,20,30.91,no (ya entrenado)
+pi_t←r50v1,modelo liviano,completa,—,1.21,100.0,16,20.82,no (ya entrenado)
+pi_t←r50v1,modelo liviano,sin_norm,sin normalización (GroupNorm) en el cuerpo,1.21,99.7,0,20.82,sí (7 grupos)
+pi_t←r50v1,modelo liviano,sin_residual,sin conexiones residuales,1.21,100.0,16,20.82,sí (7 grupos)
+pi_t←r50v1,modelo liviano,menos_capas,"menos capas: bloques [1,2,4,2] → [1,1,2,1]",0.74,61.3,12,20.35,sí (7 grupos)
+pi_t←r50v1,modelo liviano,sin_contexto,sin contexto alargado (StripContext),1.12,92.4,14,20.73,sí (7 grupos)
+pi_t←r50v1,modelo liviano,sin_spd,reducción con conv 3×3/2 en vez de space-to-depth,1.43,117.9,16,21.04,sí (7 grupos)
+pi_t←r50v1,modelo liviano,sin_profesor,la destilación (control),1.21,100.0,16,20.82,no (ya entrenado)

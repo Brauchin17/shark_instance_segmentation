@@ -1,0 +1,13 @@
+Modelo,Variante,Qué se quita,Cuerpo (%),Época,mask_AP50,mask_AP,bbox_AP50,recall,precision,Δ completa − variante,IC 95 %,Gana la completa,p Wilcoxon,Lotes no finitos,Lectura
+r18←r50v2,completa,—,100.0,92,0.7803 ± 0.1062,0.3801,0.773,0.8194,0.6365,—,—,—,—,—,referencia
+r18←r50v2,sin_norm,sin normalización (GroupNorm) en el cuerpo,99.9,97,0.6230 ± 0.1145,0.2682,0.6209,0.7114,0.4502,0.1573,"[+0.115, +0.200]",7/7,0.0156,0,el componente aporta
+r18←r50v2,sin_residual,sin conexiones residuales,98.4,98,0.7801 ± 0.0976,0.3789,0.7692,0.8211,0.6614,0.0002,"[-0.016, +0.016]",4/7,0.9375,0,no concluyente
+r18←r50v2,menos_capas,"menos capas: bloques [2,2,2,2] → [1,1,1,1]",43.9,93,0.7476 ± 0.1111,0.3555,0.7168,0.793,0.6204,0.0327,"[+0.001, +0.064]",6/7,0.0312,0,el componente aporta
+r18←r50v2,sin_profesor,la destilación (control del experimento),100.0,90,0.7605 ± 0.1043,0.3732,0.7453,0.7567,0.7877,0.0198,"[-0.008, +0.048]",5/7,0.1562,—,no concluyente
+pi_t←r50v1,completa,—,100.0,100,0.6843 ± 0.1227,0.2885,0.686,0.7438,0.5112,—,—,—,—,—,referencia
+pi_t←r50v1,sin_norm,sin normalización (GroupNorm) en el cuerpo,99.7,84,0.5500 ± 0.1345,0.211,0.5312,0.6651,0.3075,0.1343,"[+0.081, +0.188]",7/7,0.0156,0,el componente aporta
+pi_t←r50v1,sin_residual,sin conexiones residuales,100.0,99,0.5793 ± 0.1493,0.2249,0.5734,0.6757,0.3604,0.105,"[+0.067, +0.143]",7/7,0.0156,0,el componente aporta
+pi_t←r50v1,menos_capas,"menos capas: bloques [1,2,4,2] → [1,1,2,1]",61.3,99,0.5892 ± 0.1407,0.2388,0.5682,0.6875,0.3777,0.0951,"[+0.064, +0.126]",7/7,0.0156,0,el componente aporta
+pi_t←r50v1,sin_contexto,sin contexto alargado (StripContext),92.4,92,0.6421 ± 0.1577,0.2665,0.6266,0.7193,0.4333,0.0422,"[-0.012, +0.096]",6/7,0.1562,0,no concluyente
+pi_t←r50v1,sin_spd,reducción con conv 3×3/2 en vez de space-to-depth,117.9,99,0.6558 ± 0.1598,0.2786,0.6589,0.7234,0.4813,0.0285,"[-0.029, +0.086]",5/7,0.375,0,no concluyente
+pi_t←r50v1,sin_profesor,la destilación (control del experimento),100.0,90,0.6793 ± 0.1171,0.2911,0.6588,0.6856,0.7223,0.0051,"[-0.012, +0.022]",6/7,0.2188,—,no concluyente

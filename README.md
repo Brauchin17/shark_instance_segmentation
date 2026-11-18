@@ -35,6 +35,32 @@ Diferencias pareadas en test (mask AP50):
 | final − profesor | −0.192 | [−0.262, −0.097] | el profesor es mejor |
 | final − liviano | +0.102 | [+0.040, +0.162] | el final es mejor |
 
+### Ablación de componentes
+
+A cada uno de los dos modelos se le quitó un componente cada vez y se reentrenó con la misma receta en los 7 grupos. Δ = arquitectura completa − variante, en mask AP50 de validación, pareado por video.
+
+**Modelo final — ResNet-18 ← ResNet-50 v2** (completa: 0.780 ± 0.106)
+
+| Se quita | mask AP50 | Δ [IC 95 %] | Gana la completa | Lectura |
+|---|---|---|---|---|
+| Normalización (GroupNorm) | 0.623 ± 0.115 | +0.157 [+0.115, +0.200] | 7/7 | aporta |
+| Capas: [2,2,2,2] → [1,1,1,1] | 0.748 ± 0.111 | +0.033 [+0.001, +0.064] | 6/7 | aporta (marginal) |
+| Destilación (control) | 0.761 ± 0.104 | +0.020 [−0.008, +0.048] | 5/7 | no concluyente |
+| Conexiones residuales | 0.780 ± 0.098 | +0.000 [−0.016, +0.016] | 4/7 | no concluyente |
+
+**Modelo liviano — ParcialNet-T ← ResNet-50 v1** (completa: 0.684 ± 0.123)
+
+| Se quita | mask AP50 | Δ [IC 95 %] | Gana la completa | Lectura |
+|---|---|---|---|---|
+| Normalización (GroupNorm) | 0.550 ± 0.135 | +0.134 [+0.081, +0.188] | 7/7 | aporta |
+| Conexiones residuales | 0.579 ± 0.149 | +0.105 [+0.067, +0.143] | 7/7 | aporta |
+| Capas: [1,2,4,2] → [1,1,2,1] | 0.589 ± 0.141 | +0.095 [+0.064, +0.126] | 7/7 | aporta |
+| Contexto alargado (StripContext) | 0.642 ± 0.158 | +0.042 [−0.012, +0.096] | 6/7 | no concluyente |
+| Reducción *space-to-depth* | 0.656 ± 0.160 | +0.029 [−0.029, +0.086] | 5/7 | no concluyente |
+| Destilación (control) | 0.679 ± 0.117 | +0.005 [−0.012, +0.022] | 6/7 | no concluyente |
+
+En los dos modelos la arquitectura completa es la de mejor media y ninguna variante la supera de forma concluyente. La normalización es el componente que más pesa. Los dos módulos propios de ParcialNet-T y la destilación muestran una diferencia a favor que, con 7 videos, no se puede confirmar. Los intervalos no están corregidos por comparaciones múltiples.
+
 Las tablas completas y las figuras están en [`results/`](results/). El protocolo y sus limitaciones, en [`docs/PROTOCOLO.md`](docs/PROTOCOLO.md).
 
 ## Estructura
