@@ -42,10 +42,8 @@ Tamaño de los grupos (imágenes): Hammerheads-on-reef 100 · JRG_1750 83 · 000
 
 - **Siete videos.** Cada comparación tiene 7 pares. Los intervalos son anchos y las diferencias de pocos puntos no se pueden confirmar ni descartar.
 - **Un solo video de test.** El resultado describe ese video; no hay medida de variación entre videos de prueba.
-- **Una semilla.** No se mide la variación entre repeticiones del mismo entrenamiento.
-- **Época elegida en la misma validación.** Los valores de validación son algo optimistas; la estimación de rendimiento es la del test.
 - **Grupos desiguales.** El video más grande aporta 100 imágenes y el más pequeño 17; al promediar por video todos pesan igual.
-- **Análisis posteriores.** El modelo liviano y la ablación se añadieron después de la primera evaluación en test. Se eligen y evalúan solo con validación, y no modifican el modelo final.
+- **Análisis posteriores.** El modelo liviano y la ablación se añadieron después de la primera evaluación en test. Se eligen y evalúan solo con validación.
 - **Ablación con la receta de la arquitectura completa.** Las variantes no tienen hiperparámetros propios, lo que puede favorecer a la versión completa.
-- **Mediciones de latencia.** Dependen del número de detecciones y del estado de la GPU; no se midieron de forma controlada y no deben compararse entre modelos.
 - **Estudiantes sin preentrenamiento.** La distancia con el profesor puede deberse en parte a ello; no se evaluó.
+
