@@ -84,7 +84,7 @@ Las tablas completas y las figuras están en [`results/`](results/). El protocol
 
 ## Cómo reproducirlo
 
-**Requisitos:** Python 3.10 o superior y una GPU con CUDA.
+**Requisitos:** Python 3.11 y una GPU con CUDA. Los resultados se obtuvieron con PyTorch 2.6.0, torchvision 0.21.0 y CUDA 12.4.
 
 ```bash
 git clone <url-del-repositorio> && cd tesis-tiburones-kd
