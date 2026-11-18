@@ -1,0 +1,60 @@
+Bloque,Condición,Valor
+Datos,Pool (validación cruzada),Roboflow brandons-workspace-jo5df/tiburones-lzy5l versión 1
+Datos,Test,Roboflow brandons-workspace-jo5df/test-tiburones versión 1 (video aparte)
+Datos,Tamaño de imagen,640×640 px
+Datos,Clases,2 (fondo + tiburón)
+Datos,Batch size,8
+Datos,Data augmentation,"solo en entrenamiento, en línea: flip H (p=0.5), flip V (p=0.3), brillo/contraste/saturación/tono, desenfoque gaussiano (p=0.2), rotación ±15° (p=0.3)"
+Validación,Esquema,validación cruzada de 7 grupos dejando un video fuera
+Validación,Agrupación,por video completo: ningún video aparece en dos particiones
+Validación,Particiones por grupo,val = 1 video · train = los otros 6 videos
+Validación,Imágenes excluidas,videos con menos de 5 imágenes (frames sueltos sin video de origen)
+Validación,Test,video(s) aparte en ['rf_test']; no participa en ninguna decisión
+Validación,Uso del test,una sola evaluación: el modelo final y las referencias declaradas
+Profesores,Modelos,"r50v1, r50v2, r101, x101, convnext_t, swin_t"
+Profesores,Inicialización,pesos pre-entrenados (ver tabla de profesores)
+Profesores,Fine-tuning,"P1-cabeza: 5 ép., SGD lr=0.001, backbone congelado → P2-completo: 35 ép., ADAMW lr=5e-05, warmup 1 ép."
+Profesores,Weight decay,0.0001
+Profesores,Datos de afinado,un profesor por grupo: se afina con los mismos 6 videos que su estudiante y nunca ve el video de validación
+Profesores,Pesos usados,última época (receta fija; la validación no elige nada)
+Estudiantes,Modelos,"mbv3 (Mask R-CNN MobileNetV3-FPN), r18 (Mask R-CNN ResNet-18-FPN), strip_m (Mask R-CNN TiraNet-M-FPN), pi_t (Mask R-CNN ParcialNet-T-FPN)"
+Estudiantes,Inicialización,"DESDE CERO — solo arquitectura, sin pesos pre-entrenados"
+Estudiantes,Control sin destilación,"sí: cada estudiante se entrena también sin profesor, con la misma receta"
+Estudiantes,Normalización,groupnorm (BatchNorm no es fiable desde cero)
+Estudiantes,Entrenamiento,"scratch: 100 ép., ADAMW lr=0.0003, warmup 5 ép."
+Estudiantes,Scheduler,warmup lineal + coseno hasta lr×0.01
+Estudiantes,Weight decay,0.01
+Estudiantes,Gradient clipping,5.0
+Estudiantes,AMP (mixed precision),sí
+Early stopping,Activo,NO — todas las corridas completan las mismas épocas
+Early stopping,Métrica monitoreada,mask_AP50 en validación (max)
+Checkpoints,Reanudación,last.pth (modelo+optimizador+scheduler) cada 1 época(s)
+Checkpoints,Estudiantes de la validación cruzada,"best.pth, mejor época de validación de cada corrida"
+Checkpoints,Profesores y modelo final,"final.pth, pesos de la última época"
+Destilación,Features,"pkd sobre niveles FPN ['0', '1', '2', '3'], peso 1.0"
+Destilación,Salida,"máscaras suaves (BCE) + logits de clase (KL, T=2.0), peso 1.0"
+Destilación,ROIs destiladas,score ≥ 0.5 e IoU ≥ 0.5 con una anotación real
+Destilación,Balanceo de pérdidas,EMA(task)/EMA(término)
+Inferencia,Score threshold (AP),0.05
+Inferencia,NMS (IoU),0.4
+Inferencia,Supresión de fragmentos (IoS),0.6
+Inferencia,Detecciones máx./imagen,50
+Inferencia,Threshold operativo P/R/F1,"0.5 durante el entrenamiento; el del modelo final se elige en validación (máximo F1 sobre [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9])"
+Métricas,Por época (validación),"mask AP, AP50, AP75, AP_S/M/L · bbox AP, AP50, AP75, AP_S/M/L · P, R, F1, mIoU"
+Métricas,Por época (entrenamiento),"task loss y sus componentes + pérdidas de destilación (features, máscara, clase)"
+Métricas,En test,"las mismas, con IC 95 % por bootstrap de bloques de 7 frames (2000 remuestreos)"
+Selección,Unidad de comparación,"la ARQUITECTURA (estudiante ← profesor, o estudiante sin profesor): 28 arquitecturas"
+Selección,Época representativa,la de mejor media entre los 7 videos
+Selección,Valor de cada arquitectura,media ± DE de mask_AP50 de validación en esa época sobre los 7 videos
+Selección,Pivote,arquitectura con la mejor media
+Selección,Pruebas reportadas,"Friedman global; contra el pivote: rangos de Friedman, Wilcoxon pareada, t pareada y Mann-Whitney (no pareada), todas con Holm"
+Selección,Prueba que decide,friedman_holm
+Selección,Corrección,"holm sobre 27 comparaciones, α = 0.05"
+Selección,Diferencias reportadas,"Δ frente al pivote video a video: media, DE, IC 95 %, mínimo, máximo y nº de videos ganados"
+Selección,Modelo final,"el pivote, reentrenado con los 7 videos hasta su época representativa"
+Selección,Referencias en test,"teacher, control, ligero"
+Cómputo,Corridas de estudiante,4 × 7 × 7 = 196
+Cómputo,Afinados de profesor,42
+Cómputo,Semilla,0 (una sola semilla por corrida)
+Cómputo,Determinismo de kernels,no (solo semillas)
+Cómputo,Reanudación,por época (history.json + last.pth en cada época)

@@ -1,0 +1,7 @@
+Profesor,Backbone,Pre-entrenado en,Papel en el diseño,Parámetros (M)
+r50v1,ResNet-50-FPN,COCO (Mask R-CNN completo: backbone + FPN + cabezas),Referencia clásica de dos etapas,43.9
+r50v2,ResNet-50-FPN v2,"COCO (Mask R-CNN completo, receta de entrenamiento mejorada)","Misma capacidad que R50 v1, mejor receta",45.9
+r101,ResNet-101-FPN,ImageNet-1k V2 (solo backbone; FPN y cabezas al azar),"Mayor capacidad, misma familia",62.9
+x101,ResNeXt-101 32×8d-FPN,ImageNet-1k V2 (solo backbone; FPN y cabezas al azar),Capacidad máxima del zoo,107.0
+convnext_t,ConvNeXt-Tiny-FPN,ImageNet-1k (solo backbone; FPN y cabezas al azar),CNN moderna,47.7
+swin_t,Swin-Tiny-FPN,ImageNet-1k (solo backbone; FPN y cabezas al azar),Transformer jerárquico,47.4

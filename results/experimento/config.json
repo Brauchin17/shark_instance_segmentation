@@ -1,0 +1,161 @@
+{
+  "deterministic": false,
+  "seed": 0,
+  "roboflow": {
+    "workspace": "brandons-workspace-jo5df",
+    "pool": {
+      "project": "tiburones-lzy5l",
+      "version": 1,
+      "dir": "rf_pool"
+    },
+    "test": {
+      "project": "test-tiburones",
+      "version": 1,
+      "dir": "rf_test"
+    },
+    "format": "coco-segmentation"
+  },
+  "raw_dirs": [
+    "rf_pool"
+  ],
+  "master_dir": "dataset_master",
+  "output_dir": "outputs",
+  "holdout": {
+    "dirs": [
+      "rf_test"
+    ]
+  },
+  "num_classes": 2,
+  "image_size": 640,
+  "batch_size": 8,
+  "num_workers": 4,
+  "n_folds": 7,
+  "group_by": "video",
+  "cv_min_images": 5,
+  "teacher_names": [
+    "r50v1",
+    "r50v2",
+    "r101",
+    "x101",
+    "convnext_t",
+    "swin_t"
+  ],
+  "include_ensemble": false,
+  "teacher_per_fold": true,
+  "teacher_checkpoint": "last",
+  "teacher_phases": [
+    {
+      "name": "P1-cabeza",
+      "epochs": 5,
+      "freeze_backbone": true,
+      "optim": "sgd",
+      "lr": 0.001,
+      "warmup": 0,
+      "momentum": 0.9
+    },
+    {
+      "name": "P2-completo",
+      "epochs": 35,
+      "freeze_backbone": false,
+      "optim": "adamw",
+      "lr": 5e-05,
+      "warmup": 1
+    }
+  ],
+  "teacher_weight_decay": 0.0001,
+  "student_names": [
+    "mbv3",
+    "r18",
+    "strip_m",
+    "pi_t"
+  ],
+  "student_scratch": true,
+  "student_norm": "groupnorm",
+  "include_control": true,
+  "student_phases": [
+    {
+      "name": "scratch",
+      "epochs": 100,
+      "freeze_backbone": false,
+      "optim": "adamw",
+      "lr": 0.0003,
+      "warmup": 5
+    }
+  ],
+  "student_weight_decay": 0.01,
+  "lr_min_ratio": 0.01,
+  "gradient_clip": 5.0,
+  "early_stop": {
+    "enabled": false,
+    "monitor": "mask_AP50",
+    "mode": "max",
+    "patience": 15,
+    "min_delta": 0.001,
+    "restore_best": true
+  },
+  "checkpoint": {
+    "every_epochs": 1,
+    "save_best": true,
+    "keep_topk": 0
+  },
+  "nms": {
+    "score_thresh": 0.05,
+    "nms_thresh": 0.4,
+    "detections_per_img": 50,
+    "ios_thresh": 0.6,
+    "prf_thresh": 0.5
+  },
+  "kd": {
+    "feat": "pkd",
+    "feat_weight": 1.0,
+    "feat_levels": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "out_mask": true,
+    "out_cls": true,
+    "out_weight": 1.0,
+    "temperature": 2.0,
+    "teacher_score_thresh": 0.5,
+    "match_gt_iou": 0.5,
+    "balance": true
+  },
+  "selection": {
+    "metric": "mask_AP50",
+    "epoch_rule": "best_mean",
+    "test": "friedman_holm",
+    "alpha": 0.05,
+    "correction": "holm",
+    "final_rule": "pivot"
+  },
+  "final": {
+    "references": [
+      "teacher",
+      "control",
+      "ligero"
+    ],
+    "bootstrap": {
+      "n": 2000,
+      "block": 7
+    }
+  },
+  "threshold_grid": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9
+  ],
+  "dup_check": {
+    "enabled": true,
+    "max_hamming": 4
+  },
+  "amp": true,
+  "device": "cuda"
+}

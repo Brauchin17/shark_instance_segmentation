@@ -1,0 +1,5 @@
+Estudiante,Arquitectura,Inicialización,Normalización,Parámetros (M)
+mbv3,Mask R-CNN MobileNetV3-FPN,aleatoria (desde cero),GroupNorm×46,22.7
+r18,Mask R-CNN ResNet-18-FPN,aleatoria (desde cero),GroupNorm×20,30.9
+strip_m,Mask R-CNN TiraNet-M-FPN,aleatoria (desde cero),GroupNorm×18,29.2
+pi_t,Mask R-CNN ParcialNet-T-FPN,aleatoria (desde cero),GroupNorm×16,20.8

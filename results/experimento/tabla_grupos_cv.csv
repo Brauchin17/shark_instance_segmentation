@@ -1,0 +1,11 @@
+Grupo,Video (validación),Imágenes,% imágenes,Instancias,% instancias,Inst./imagen,Imágenes de entrenamiento,Instancias de entrenamiento
+0,Hammerheads-on-reef,100,32.4,382,8.6,3.8,209,4059
+1,JRG_1750,83,26.9,2256,50.8,27.2,226,2185
+2,0001EE,37,12.0,1195,26.9,32.3,272,3246
+3,P8170529,29,9.4,110,2.5,3.8,280,4331
+4,P8170530,25,8.1,265,6.0,10.6,284,4176
+5,P8170434,18,5.8,115,2.6,6.4,291,4326
+6,P8170493,17,5.5,118,2.7,6.9,292,4323
+CV,7 videos,309,100.0,4441,100.0,14.4,—,—
+TEST,0_extra_test,49,—,563,—,11.5,309,4441
+fuera,imágenes sueltas (sin video de origen),3,—,26,—,8.7,—,—

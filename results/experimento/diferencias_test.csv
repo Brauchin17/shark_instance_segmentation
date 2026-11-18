@@ -1,0 +1,7 @@
+Comparación,Métrica,Diferencia,IC 95 % (bootstrap pareado),Lectura
+r18←r50v2 − r18←sin_kd,mask_AP50,0.0487,"[-0.0031, +0.1058]",no concluyente
+r18←r50v2 − r18←sin_kd,bbox_AP50,0.0396,"[-0.0111, +0.1056]",no concluyente
+r18←r50v2 − profesor r50v2,mask_AP50,-0.1916,"[-0.2622, -0.0973]",el modelo final es peor
+r18←r50v2 − profesor r50v2,bbox_AP50,-0.1774,"[-0.2341, -0.0983]",el modelo final es peor
+r18←r50v2 − pi_t←r50v1,mask_AP50,0.1015,"[+0.0398, +0.1615]",el modelo final es mejor
+r18←r50v2 − pi_t←r50v1,bbox_AP50,0.0908,"[+0.0413, +0.1436]",el modelo final es mejor
