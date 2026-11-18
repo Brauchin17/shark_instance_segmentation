@@ -1,14 +1,19 @@
-# Instala primero torch y torchvision con la variante de CUDA de tu equipo:
-#   https://pytorch.org/get-started/locally/
-torch>=2.1
-torchvision>=0.16
-numpy
-pandas
-scipy
-matplotlib
-opencv-python
-pillow
-pycocotools
-roboflow
-ipython
+# Entorno con el que se obtuvieron los resultados de la tesis:
+#   Python 3.11.12 · CUDA 12.4
+#
+# torch y torchvision se instalan desde el índice de PyTorch para CUDA 12.4:
+#   pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu124
+# Para otra versión de CUDA o para CPU: https://pytorch.org/get-started/locally/
+torch==2.6.0
+torchvision==0.21.0
+
+numpy==2.0.2
+pandas==2.2.2
+scipy==1.15.2
+matplotlib==3.10.0
+opencv-python==4.11.0.86
+pillow==11.2.1
+pycocotools==2.0.8
+roboflow==1.7.3
+ipython==7.34.0
 jupyter
