@@ -88,6 +88,7 @@ Las tablas completas y las figuras están en [`results/`](results/). El protocol
 
 ```bash
 git clone <url-del-repositorio> && cd tesis-tiburones-kd
+pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu124
 pip install -r requirements.txt
 export ROBOFLOW_API_KEY="tu_clave"        # nunca se guarda en el repositorio
 export CUDA_VISIBLE_DEVICES=0             # GPU a usar
